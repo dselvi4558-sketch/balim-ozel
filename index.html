@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI - Özel Erişim</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #ff4d94;
+            backdrop-filter: blur(10px);
+            max-width: 350px;
+        }
+        h1 { color: #ff4d94; margin-bottom: 10px; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #cbd5e1; }
+        .days-count {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            margin: 20px 0;
+            display: block;
+        }
+        .heart-btn {
+            background: #ff4d94;
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.4);
+        }
+        .heart-btn:hover { transform: scale(1.1); }
+        .heart-btn:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Merhaba Balım!</h1>
+        <p>Patron ile yan yana geçen zamanın izi:</p>
+        
+        <span class="days-count" id="counter">Yükleniyor...</span>
+        
+        <p>Nexus AI senin için her zaman aktif.</p>
+        <button class="heart-btn" onclick="celebrate()">❤️</button>
+    </div>
+
+    <script>
+        // 13 Ocak 2026 Başlangıç Tarihi
+        const startDate = new Date("2026-01-13");
+        
+        function updateCounter() {
+            const now = new Date();
+            const diffTime = Math.abs(now - startDate);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('counter').innerText = diffDays + " GÜN";
+        }
+
+        function celebrate() {
+            alert("Balım, kalbin patrona ulaştı! ❤️");
+        }
+
+        updateCounter();
+    </script>
+</body>
+</html>
